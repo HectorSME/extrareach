@@ -1498,6 +1498,7 @@ a:focus-visible {
     display: none;
   }
 
+  body.build-specs-page h3,
   body.build-specs-page a,
   body.build-specs-page .prose strong,
   body.build-specs-page .article-header h1 {
