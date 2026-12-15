@@ -1178,3 +1178,409 @@ a:focus-visible {
     margin-top: 0.2rem;
   }
 }
+
+/* —— Build Specs section —— */
+:root {
+  --ochre: #d9a441;
+  --ochre-soft: rgba(217, 164, 65, 0.12);
+}
+
+.article.article-wide {
+  max-width: 860px;
+}
+
+.article-subhead {
+  max-width: 52ch;
+}
+
+.spec-points {
+  margin: 0 0 1.1rem;
+  padding-left: 1.25rem;
+  color: var(--text-muted);
+}
+
+.spec-points li::marker {
+  color: var(--accent);
+}
+
+.no-photo-note {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
+/* Index entry card */
+.spec-card {
+  display: block;
+  padding: 1.35rem 1.4rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--ochre);
+  border-radius: var(--radius);
+  color: var(--text);
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.spec-card:hover {
+  color: var(--text);
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+  border-left-color: var(--ochre);
+  transform: translateY(-2px);
+}
+
+.spec-card h3 {
+  margin: 0.55rem 0 0.4rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.spec-card p {
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.spec-card:hover .read-more {
+  color: var(--accent-hover);
+}
+
+.spec-glance {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.spec-glance li {
+  margin: 0;
+  padding: 0.7rem 0.8rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.spec-glance li span {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--ochre);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.prose .spec-glance {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.prose .spec-glance li {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* Specs table */
+.spec-table-wrap {
+  margin: 0 0 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-elevated);
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.spec-table th,
+.spec-table td {
+  padding: 0.8rem 0.95rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+.spec-table tbody tr:last-child th,
+.spec-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.spec-table thead th {
+  background: var(--bg-card);
+  color: var(--text-dim);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.spec-table tbody th {
+  width: 14%;
+  color: var(--text);
+  font-weight: 650;
+}
+
+.spec-table td {
+  color: var(--text-muted);
+}
+
+.spec-table td:nth-child(2) {
+  width: 46%;
+  color: var(--text);
+}
+
+.spec-table tbody tr:nth-child(even) {
+  background: rgba(20, 31, 54, 0.55);
+}
+
+/* Correction callout, ochre like a mid-century accent */
+.correction {
+  margin: 1.5rem 0 1.5rem;
+  padding: 1rem 1.15rem;
+  background: var(--ochre-soft);
+  border: 1px solid rgba(217, 164, 65, 0.3);
+  border-left: 3px solid var(--ochre);
+  border-radius: var(--radius-sm);
+}
+
+.correction > strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--ochre);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.correction p {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+/* Lessons */
+.lessons-lede {
+  margin-bottom: 0.75rem;
+}
+
+.lessons {
+  list-style: none;
+  counter-reset: lesson;
+  padding-left: 0;
+}
+
+.lessons li {
+  counter-increment: lesson;
+  position: relative;
+  margin-bottom: 0.9rem;
+  padding: 0.95rem 1.1rem 0.95rem 3.1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.lessons li::before {
+  content: counter(lesson);
+  position: absolute;
+  left: 0.9rem;
+  top: 0.9rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ochre-soft);
+  border: 1px solid rgba(217, 164, 65, 0.4);
+  color: var(--ochre);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.lessons li strong {
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+.sources li a {
+  font-size: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .spec-glance {
+    grid-template-columns: 1fr;
+  }
+
+  .spec-card {
+    padding: 1.1rem 1rem 1rem;
+  }
+
+  .spec-table-wrap {
+    border: none;
+    background: none;
+    border-radius: 0;
+  }
+
+  .spec-table thead {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .spec-table,
+  .spec-table tbody,
+  .spec-table tr,
+  .spec-table th,
+  .spec-table td {
+    display: block;
+    width: 100% !important;
+  }
+
+  .spec-table tbody tr {
+    margin-bottom: 0.9rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .spec-table tbody tr:nth-child(even) {
+    background: var(--bg-elevated);
+  }
+
+  .spec-table tbody th {
+    padding: 0.65rem 0.9rem;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .spec-table td {
+    padding: 0.6rem 0.9rem;
+    border-bottom: none;
+  }
+
+  .spec-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.1rem;
+    color: var(--text-dim);
+    font-size: 0.68rem;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .lessons li {
+    padding-left: 2.8rem;
+  }
+}
+
+/* Print: light page, no chrome, visible links (Build Specs pages only) */
+@media print {
+  body.build-specs-page {
+    background: #fff;
+    color: #111;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  body.build-specs-page .site-header,
+  body.build-specs-page .site-footer,
+  body.build-specs-page .back-link,
+  body.build-specs-page .yt-subscribe {
+    display: none;
+  }
+
+  body.build-specs-page a,
+  body.build-specs-page .prose strong,
+  body.build-specs-page .article-header h1 {
+    color: #111;
+  }
+
+  body.build-specs-page .prose p,
+  body.build-specs-page .prose ol,
+  body.build-specs-page .prose ul,
+  body.build-specs-page .article-topics,
+  body.build-specs-page .article-subhead,
+  body.build-specs-page .spec-card p,
+  body.build-specs-page .no-photo-note {
+    color: #222;
+  }
+
+  body.build-specs-page .article {
+    max-width: none;
+    padding: 0;
+  }
+
+  body.build-specs-page .spec-table-wrap,
+  body.build-specs-page .spec-card,
+  body.build-specs-page .lessons li,
+  body.build-specs-page .spec-glance li {
+    background: #fff;
+    border-color: #999;
+    box-shadow: none;
+  }
+
+  body.build-specs-page .spec-table thead th {
+    background: #eee;
+    color: #333;
+  }
+
+  body.build-specs-page .spec-table td,
+  body.build-specs-page .spec-table td:nth-child(2),
+  body.build-specs-page .spec-table tbody th {
+    color: #111;
+  }
+
+  body.build-specs-page .spec-table tbody tr:nth-child(even) {
+    background: #f6f6f6;
+  }
+
+  body.build-specs-page .correction {
+    background: #fbf3e2;
+    border-color: #b8862a;
+  }
+
+  body.build-specs-page .correction p,
+  body.build-specs-page .spec-glance li {
+    color: #111;
+  }
+
+  body.build-specs-page .correction > strong,
+  body.build-specs-page .spec-glance li span,
+  body.build-specs-page .lessons li::before {
+    color: #7a5410;
+  }
+
+  body.build-specs-page .badge {
+    color: #111;
+    background: #eee;
+    border-color: #999;
+  }
+
+  body.build-specs-page .post-meta,
+  body.build-specs-page .spec-card .read-more {
+    color: #444;
+  }
+
+  body.build-specs-page .spec-table tr,
+  body.build-specs-page .lessons li,
+  body.build-specs-page .correction {
+    break-inside: avoid;
+  }
+
+  body.build-specs-page .sources a {
+    word-break: break-all;
+  }
+}
+
+.prose .lessons {
+  padding-left: 0;
+}
