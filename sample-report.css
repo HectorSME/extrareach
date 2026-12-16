@@ -258,3 +258,9 @@ section { break-inside: auto; }
   .money-table th, .money-table td { padding: 0.2rem 0.3rem; }
   .sources ol { columns: 1; }
 }
+
+/* Site header on the sample report (screen only; hidden when printing) */
+.site-chrome .site-header { position: relative; z-index: 2; }
+@media print {
+  .site-chrome .site-header { display: none; }
+}
