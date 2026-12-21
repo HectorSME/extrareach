@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 year-end home energy and electric vehicle assessment | ExtraReach</title>
+  <meta name="description" content="A 2026 year-end look at one Fredericksburg, Virginia home: 13.3 MWh of solar, seven straight months of 0 kWh net billed, winter grid use, and a year of Model Y driving.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="canonical" href="https://extrareach.com/post-2026-home-energy-ev-assessment.html">
+  <style>
+    /* Page-local: stat strip, phone screenshots, chart and monthly table */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin: 1.75rem 0 0.5rem;
+      padding: 0;
+    }
+    .stat-strip .stat {
+      padding: 0.9rem 0.95rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--ochre);
+      border-radius: var(--radius-sm);
+    }
+    .stat-strip dt {
+      color: var(--text-dim);
+      font-size: 0.72rem;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .stat-strip dd {
+      margin: 0.3rem 0 0;
+      color: var(--text);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .stat-strip dd span {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .stat-strip dd.stat-note {
+      margin-top: 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: var(--text-muted);
+    }
+    .phone-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      align-items: start;
+      margin: 1.75rem 0;
+    }
+    .phone-shot,
+    .chart-figure {
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg-elevated);
+    }
+    .phone-shot img,
+    .chart-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .chart-figure {
+      margin: 1.75rem 0;
+    }
+    .phone-shot figcaption,
+    .chart-figure figcaption {
+      padding: 0.55rem 0.85rem;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border);
+    }
+    .usage-table caption {
+      padding: 0.7rem 0.95rem;
+      text-align: left;
+      color: var(--text);
+      font-weight: 650;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+    }
+    .usage-table tbody th {
+      width: auto;
+      white-space: nowrap;
+    }
+    .usage-table td:nth-child(2) {
+      width: auto;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .usage-table .total-row th,
+    .usage-table .total-row td {
+      color: var(--text);
+      font-weight: 650;
+      border-top: 2px solid var(--border-strong);
+    }
+    @media (max-width: 640px) {
+      .stat-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .phone-pair {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        margin-inline: auto;
+      }
+      .usage-table caption {
+        display: block;
+        width: 100%;
+        margin-bottom: 0.75rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+      }
+      .usage-table td:empty {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <div class="brand">
+          <a href="/">ExtraReach</a>
+          <span class="brand-tag">Zero-energy Passive House journey</span>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          Menu
+        </button>
+        <nav class="nav" id="site-nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="basics.html">Passive House Basics</a>
+          <a href="journal.html">Build Journal</a>
+          <a href="build-specs.html">Build Specs</a>
+          <a href="resources.html">Resources</a>
+          <a href="independent-review.html">Reviews</a>
+        </nav>
+        <a class="yt-header-link" href="https://www.youtube.com/@ExtraReachPassiveHouse" target="_blank" rel="noopener" aria-label="ExtraReach Passive House on YouTube" title="ExtraReach Passive House on YouTube"><svg class="yt-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8z"/><path fill="var(--yt-play, #0b1220)" d="M9.6 15.6V8.4L15.8 12z"/></svg></a>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <article class="wrap article">
+        <a class="back-link" href="journal.html">← Back to journal</a>
+        <header class="article-header">
+          <div class="post-meta">
+            <span class="badge">Year in review</span>
+            <time datetime="2026-12-20">December 20, 2026</time>
+            <span>~4 min read</span>
+          </div>
+          <h1>2026 year-end home energy and electric vehicle assessment</h1>
+          <p class="article-subhead">
+            A full year of numbers from my current home in Fredericksburg, Virginia: rooftop solar,
+            Dominion Energy Virginia net-metered bills, and a 2020 Tesla Model Y.
+          </p>
+        </header>
+
+        <div class="prose">
+<p>ExtraReach is a planning journal for a future zero-energy Passive House. Before designing that house, it helps to know how the house I live in now actually uses energy. This post pulls together three 2026 records: Tesla’s year-end summary for my home solar system (“2026 Recharged”), my Dominion Energy Virginia bills, and Tesla’s year-end summary for my 2020 Model Y (“2026 Passport”).</p>
+<p>Two results stand out, and they belong together. From April through October, seven months in a row, my utility bill showed <strong>0 kilowatt-hours (kWh)</strong> of net grid usage. But the winter months of January through March accounted for <strong>4,110 kWh, 85% of the year’s net grid draw</strong>. Solar carried the warmer months; winter is where the grid still does most of the work.</p>
+
+<dl class="stat-strip" aria-label="2026 highlights">
+  <div class="stat"><dt>Solar generated</dt><dd>13.3 <span>MWh</span></dd><dd class="stat-note">74% solar offset</dd></div>
+  <div class="stat"><dt>Zero net-billed months</dt><dd>7</dd><dd class="stat-note">April–October, in a row</dd></div>
+  <div class="stat"><dt>Net grid usage, 2026</dt><dd>4,822 <span>kWh</span></dd><dd class="stat-note">85% of it in January–March</dd></div>
+  <div class="stat"><dt>Miles added, Model Y</dt><dd>8,855</dd><dd class="stat-note">3.1 MWh charged</dd></div>
+</dl>
+
+<h2>Home solar and storage: Tesla “2026 Recharged”</h2>
+<p>Tesla’s year-end summary reports <strong>17.9 megawatt-hours (MWh)</strong> of home energy use and <strong>13.3 MWh</strong> of solar generation, a <strong>74% solar offset</strong>. The home was <strong>66% self-powered</strong>. Tesla labeled the household a “Night Owl,” in the top 15% of overnight self-powered users. Tesla’s estimated savings for the year are <strong>$1,527</strong>.</p>
+
+<div class="phone-pair">
+  <figure class="phone-shot">
+    <img src="images/2026-solar-recharged.png" alt="Tesla 2026 Recharged home summary: Night Owl energy archetype, top 15% of overnight self-powered users, $1,527 savings, 66% self-powered, 17.9 MWh energy use, 13.3 MWh solar generated, 74% solar offset" width="1284" height="1839" loading="lazy">
+    <figcaption>Tesla “2026 Recharged” summary for my home solar system.</figcaption>
+  </figure>
+  <figure class="phone-shot">
+    <img src="images/2026-model-y-passport.png" alt="Tesla 2026 Passport Model Y summary: 32 unique Superchargers, 36 Supercharger sessions, 3.1 MWh total charged, 8,855 total miles added, 81% FSD (Supervised), 1,428-mile longest streak" width="1284" height="2364" loading="lazy">
+    <figcaption>Tesla “2026 Passport” summary for my 2020 Model Y.</figcaption>
+  </figure>
+</div>
+
+<h2>Grid electricity and net metering: Dominion Energy Virginia</h2>
+<p>My utility is Dominion Energy Virginia, on Residential Schedule 1 with net-metered solar. The figures below come from the December 5, 2026 bill, which includes a 12-month usage history.</p>
+
+<figure class="chart-figure">
+  <img src="images/2026-dominion-usage-chart.png" alt="Dominion Energy usage history chart, December 2025 through December 2026: billable usage of 280 kWh in December 2025, 1,544 in January, 1,724 in February, 842 in March, 0 from April through October, 291 in November and 421 in December 2026, with average high and low temperature lines" width="1200" height="885" loading="lazy">
+  <figcaption>Dominion Energy Virginia usage history, December 2025 to December 2026. Dark bars are billable usage; lines show average high and low temperatures.</figcaption>
+</figure>
+
+<div class="spec-table-wrap">
+  <table class="spec-table usage-table">
+    <caption>2026 net billable grid usage by month</caption>
+    <thead>
+      <tr><th scope="col">Month (2026)</th><th scope="col">Net billable usage</th><th scope="col">Note</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">January</th><td data-label="Net billable usage">1,544 kWh</td><td data-label="Note">Winter</td></tr>
+      <tr><th scope="row">February</th><td data-label="Net billable usage">1,724 kWh</td><td data-label="Note">Winter, highest month</td></tr>
+      <tr><th scope="row">March</th><td data-label="Net billable usage">842 kWh</td><td data-label="Note">Winter</td></tr>
+      <tr><th scope="row">April–October</th><td data-label="Net billable usage">0 kWh</td><td data-label="Note">Seven consecutive months</td></tr>
+      <tr><th scope="row">November</th><td data-label="Net billable usage">291 kWh</td><td data-label="Note"></td></tr>
+      <tr><th scope="row">December</th><td data-label="Net billable usage">421 kWh</td><td data-label="Note">Billing period October 31–December 3 (34 days)</td></tr>
+      <tr class="total-row"><th scope="row">2026 total</th><td data-label="Net billable usage">4,822 kWh</td><td data-label="Note">January–March: 4,110 kWh (85%)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>The December billing period covered 447 kWh supplied from the grid and 26 kWh exported, for 421 kWh net. For comparison, December 2025 was 280 kWh.</p>
+<p>The two data sources broadly agree. Dominion’s 4,822 kWh of net grid draw is close to the 4.6 MWh gap between Tesla’s 17.9 MWh of total use and 13.3 MWh of solar generation, or roughly 26% from the grid.</p>
+<p>On the December 5 bill, current electric charges were <strong>$84.05</strong>, about 20.0¢ per kWh all-in on 421 kWh, including distribution, supply, taxes and fees. A $25.74 credit from the prior bill brought the amount due to <strong>$58.31</strong>.</p>
+
+<div class="takeaway">
+  <strong>Takeaway for ExtraReach</strong>
+  <p>Seven months at 0 kWh net billed is encouraging, but it is not the whole year. January through March drove 85% of the net grid draw, so winter is the season a zero-energy Passive House design has to plan for.</p>
+</div>
+
+<h2>Electric vehicle driving and charging: 2020 Tesla Model Y “2026 Passport”</h2>
+<p>The electric vehicle (EV) side of the year: my 2020 Model Y added <strong>8,855 miles</strong> and charged <strong>3.1 MWh</strong>. Road trips included <strong>36 Supercharger sessions</strong> across <strong>32 unique stations</strong>. Full Self-Driving (FSD) Supervised accounted for <strong>81%</strong> of driving, and the longest streak was <strong>1,428 miles</strong>.</p>
+
+<div class="takeaway">
+  <strong>What these numbers do and don’t show</strong>
+  <p>These are results from one existing home and one car in one year, not from a Passive House, and not a forecast. Tesla’s savings figure is Tesla’s own estimate. Weather, rates and driving will differ from year to year.</p>
+</div>
+
+<p class="sources">Sources: Tesla “2026 Recharged” home energy summary and “2026 Passport” Model Y summary; Dominion Energy Virginia bill dated December 5, 2026 (Residential Schedule 1, net-metered solar). Assessment compiled December 20, 2026.</p>
+
+        </div>
+
+        <aside class="yt-subscribe" aria-label="ExtraReach on YouTube">
+          <svg class="yt-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8z"/><path fill="var(--yt-play, #0b1220)" d="M9.6 15.6V8.4L15.8 12z"/></svg>
+          <p>Watch ExtraReach Passive House on YouTube. <a href="https://www.youtube.com/@ExtraReachPassiveHouse" target="_blank" rel="noopener">Visit the channel</a>.</p>
+        </aside>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-newsletter" aria-labelledby="footer-newsletter-title">
+          <h2 id="footer-newsletter-title">ExtraReach Newsletter</h2>
+          <p class="newsletter-lede">A quarterly roundup from the Passive House planning journal.</p>
+          <form
+            class="newsletter-form"
+            action="https://buttondown.com/api/emails/embed-subscribe/HectorSME"
+            method="post"
+          >
+            <div class="newsletter-fields">
+              <label>
+                <span class="label">Name</span>
+                <input type="text" name="metadata__first-name" required autocomplete="given-name" placeholder="Your name">
+              </label>
+              <label>
+                <span class="label">Email</span>
+                <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+              </label>
+              <button type="submit" class="btn btn-primary">Subscribe</button>
+            </div>
+            <input type="hidden" name="embed" value="1">
+          </form>
+          <p class="newsletter-note">Quarterly ExtraReach Passive House journal updates only. Unsubscribe anytime.</p>
+          <p class="newsletter-powered"><a href="https://buttondown.com" rel="noopener noreferrer" target="_blank">Powered by Buttondown</a></p>
+        </div>
+        <p class="copyright">© 2026 ExtraReach.com · Zero-Energy Passive House Blog</p>
+      </div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var btn = document.querySelector('.nav-toggle');
+      var nav = document.getElementById('site-nav');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function () {
+        var open = nav.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
+  </script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6c09ac70b7024e199412c3bc3d17f0af"}'></script>
+</body>
+</html>
