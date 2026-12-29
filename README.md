@@ -11,7 +11,7 @@ cd /workspace/extrareach-redesign
 python3 -m http.server 8080
 ```
 
-Then open `http://localhost:8080/` (or open any `.html` file directly via `file://`).
+Then open `http://localhost:8080/`. Other pages can also be opened directly via `file://`, but search needs the local server to load its JSON index.
 
 ## Images (Carlos)
 
@@ -46,3 +46,37 @@ Until the PNGs land, pages show a soft fallback placeholder (via `onerror`).
 | No weekly standards/incentives deep dive | Full first post with cited Phius / IRS / WA sources |
 
 Still lean: one CSS file, tiny inline JS for mobile nav only, no third-party scripts or fonts.
+
+## Keyword search
+
+`search.html` searches a committed `search-index.json` entirely in the browser.
+It uses vanilla JavaScript and needs no paid service, external search library, or build server.
+
+After adding, editing, renaming, or deleting a post or page, run this from the repository root:
+
+```bash
+python3 scripts/build-search-index.py
+```
+
+Commit `search-index.json` along with the page changes. The script uses only the Python 3
+standard library, reads every root-level ExtraReach HTML page with a main element,
+and adds the header search link if a page is missing it.
+
+For weekly sweeps, copy an existing post or the tour template and publish as usual. The only
+additional step is to run the command above before opening or updating the publishing PR.
+Continue updating the journal, homepage, and sitemap as before.
+When adding a completely new standalone page, include the usual ExtraReach header, canonical
+tag, Cloudflare beacon, and sitemap entry.
+
+An optional check makes no changes:
+
+```bash
+python3 scripts/build-search-index.py --check
+```
+
+The index excludes the search page itself, the tour template, Google's verification file, and
+the separate Afro-A-Pie app pages. To exclude another page, add `data-search-exclude` to its
+`<main>` element. New root-level pages are otherwise included automatically.
+
+Search is case-insensitive and matches titles, descriptions, headings, and body text. All
+keywords must appear somewhere on the page; pages with more matching title keywords rank first.
