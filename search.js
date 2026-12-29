@@ -43,7 +43,7 @@
     return { value: value, starts: starts, ends: ends };
   }
 
-  function parseQuery(query) {
+  function parsePlainWords(query) {
     var seen = new Set();
     return normalize(query).split(' ').map(function (term) {
       return term.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
@@ -52,6 +52,70 @@
       seen.add(term);
       return true;
     });
+  }
+
+  function trimPhrase(text) {
+    return text.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+  }
+
+  // Parse operators before normalizing, because normalization turns hyphens into spaces.
+  function parseSearch(query) {
+    query = String(query || '');
+    var terms = [], excluded = [], quoted = [];
+    var special = false;
+    var i = 0;
+    function isQuote(c) { return c === '"' || c === '“' || c === '”'; }
+    function add(list, value) {
+      if (value && list.indexOf(value) === -1) list.push(value);
+    }
+
+    while (i < query.length) {
+      if (/\s/.test(query[i])) { i++; continue; }
+      var negative = false;
+      var first = query[i];
+      var next = query[i + 1];
+      if (/[-‐-―−]/.test(first) && next && !/\s/.test(next)) {
+        var nextChar = String.fromCodePoint(query.codePointAt(i + 1));
+        if (isQuote(next) || /[\p{L}\p{N}]/u.test(nextChar)) {
+          negative = true;
+          special = true;
+          i++;
+        }
+      }
+
+      if (isQuote(query[i])) {
+        special = true;
+        i++;
+        var start = i;
+        // An unfinished quote searches the remaining text as a phrase while typing.
+        while (i < query.length && !isQuote(query[i])) i++;
+        var phrase = trimPhrase(normalize(query.slice(start, i)));
+        if (i < query.length) i++;
+        if (negative) add(excluded, phrase);
+        else {
+          add(terms, phrase);
+          add(quoted, phrase);
+        }
+        continue;
+      }
+
+      var wordStart = i;
+      while (i < query.length && !/\s/.test(query[i]) && !isQuote(query[i])) i++;
+      var word = query.slice(wordStart, i);
+      if (negative) add(excluded, trimPhrase(normalize(word)));
+      else parsePlainWords(word).forEach(function (term) { add(terms, term); });
+    }
+
+    if (!special) terms = parsePlainWords(query);
+    return { terms: terms, excluded: excluded, quoted: quoted, special: special };
+  }
+
+  function parseQuery(query) {
+    return parseSearch(query).terms;
+  }
+
+  function containsPhrase(fields, phrase) {
+    return fields.parts.some(function (part) { return part.indexOf(phrase) !== -1; });
   }
 
   function isWordChar(ch) {
@@ -78,17 +142,24 @@
   }
 
   function search(query) {
-    var terms = parseQuery(query);
+    var parsed = parseSearch(query);
+    var terms = parsed.terms;
     if (!terms.length) return [];
-    var phrase = terms.length > 1 ? normalize(query).replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '') : terms[0];
+    var phrase = terms.length > 1 ? (parsed.special ? terms.join(' ') : normalize(query)).replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '') : terms[0];
     var found = [];
     pages.forEach(function (page) {
       var f = page.fields;
       var score = 0;
       var titleMatches = 0;
+      for (var x = 0; x < parsed.excluded.length; x++) {
+        var exclusion = parsed.excluded[x];
+        if (exclusion.indexOf(' ') !== -1 ? containsPhrase(f, exclusion) : f.all.indexOf(exclusion) !== -1) return;
+      }
       for (var i = 0; i < terms.length; i++) {
         var term = terms[i];
-        if (f.all.indexOf(term) === -1) return;
+        if (parsed.quoted.indexOf(term) !== -1) {
+          if (!containsPhrase(f, term)) return;
+        } else if (f.all.indexOf(term) === -1) return;
         if (f.title.indexOf(term) !== -1) {
           titleMatches++;
           score += 100 + (wholeWord(f.title, term) ? 30 : 0);
@@ -132,6 +203,7 @@
   }
 
   function snippet(page, terms, query) {
+    var quoted = parseSearch(query).quoted;
     var sources = [page.body, page.description];
     var text = '';
     var hits = [];
@@ -139,6 +211,19 @@
       if (!sources[i]) continue;
       hits = ranges(sources[i], terms);
       if (hits.length) { text = sources[i]; break; }
+    }
+    if (quoted.length) {
+      var phraseFound = false;
+      for (var n = 0; n < sources.length && !phraseFound; n++) {
+        if (sources[n]) {
+          var phraseHits = ranges(sources[n], quoted);
+          if (phraseHits.length) {
+            text = sources[n];
+            hits = ranges(text, terms);
+            phraseFound = true;
+          }
+        }
+      }
     }
     if (!text) text = page.description || page.body;
     var width = 210;
@@ -153,6 +238,9 @@
       for (var k = j; k < hits.length && hits[k].end <= candidate + width; k++) distinct.add(hits[k].term);
       var windowText = text.slice(candidate, candidate + width);
       var score = distinct.size * 10 + (normalize(windowText).indexOf(phrase) !== -1 ? 8 : 0);
+      quoted.forEach(function (q) {
+        if (distinct.has(q)) score += 20;
+      });
       if (score > best) { best = score; start = candidate; }
     }
     start = Math.min(start, Math.max(0, text.length - width));
@@ -254,7 +342,19 @@
     clearTimeout(timer);
     if (!pages) return;
     var query = input.value.trim();
-    var terms = parseQuery(query);
+    var parsed = parseSearch(query);
+    var terms = parsed.terms;
+    if (!terms.length && parsed.excluded.length) {
+      results.replaceChildren();
+      status.textContent = 'Add a word or phrase to search for.';
+      var li = document.createElement('li');
+      li.className = 'search-result search-empty';
+      var hint = document.createElement('p');
+      hint.textContent = 'Words or phrases starting with a minus only hide results. Try adding something to look for, such as solar -battery.';
+      li.appendChild(hint);
+      results.appendChild(li);
+      return;
+    }
     if (!terms.length) {
       var recent = pages.map(function (p) { return p.data; })
         .filter(function (p) { return p.dateType === 'published'; })
@@ -304,6 +404,7 @@
           body: normalize(page.body)
         };
         fields.slug = normalize(decodeURIComponent(page.url).replace(/\.html$/, ''));
+        fields.parts = [fields.title, fields.description, fields.headings, fields.body];
         fields.all = [fields.title, fields.description, fields.headings, fields.body, fields.slug].join(' ');
         return { data: page, fields: fields };
       });
