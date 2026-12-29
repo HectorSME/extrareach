@@ -80,3 +80,9 @@ the separate Afro-A-Pie app pages. To exclude another page, add `data-search-exc
 
 Search is case-insensitive and matches titles, descriptions, headings, and body text. All
 keywords must appear somewhere on the page; pages with more matching title keywords rank first.
+
+Put double quotes around words to search for an exact phrase, for example
+"air source heat pump". Straight and curly double quotes both work, and phrases ignore
+differences in capitalization, hyphens, and whitespace. Put a minus directly before a word
+or quoted phrase to exclude it, for example solar -battery or solar -"net metering".
+A hyphen within a word, as in heat-pump, does not exclude anything.

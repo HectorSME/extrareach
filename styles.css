@@ -1722,3 +1722,14 @@ a:focus-visible {
 @media print {
   .search-header-link { display: none; }
 }
+
+.search-syntax {
+  margin: 0.65rem 0 0;
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.search-syntax + .search-hint { margin-top: 0.25rem; }
+@media (max-width: 640px) {
+  .search-syntax { font-size: 0.8rem; letter-spacing: -0.01em; }
+}
